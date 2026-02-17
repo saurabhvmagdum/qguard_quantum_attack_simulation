@@ -1,0 +1,245 @@
+{
+    "attack_chains": [
+        {
+            "name": "Ransomware Attack",
+            "description": "Full ransomware deployment attack chain",
+            "stages": [
+                {
+                    "sequence": 1,
+                    "alert_type": "port_scan",
+                    "mitre_technique": "T1595",
+                    "tactic": "Reconnaissance",
+                    "time_offset_minutes": 0,
+                    "description": "Attacker scans for vulnerable systems"
+                },
+                {
+                    "sequence": 2,
+                    "alert_type": "brute_force",
+                    "mitre_technique": "T1110",
+                    "tactic": "Initial Access",
+                    "time_offset_minutes": 15,
+                    "description": "Brute force attack to gain access"
+                },
+                {
+                    "sequence": 3,
+                    "alert_type": "privilege_escalation",
+                    "mitre_technique": "T1068",
+                    "tactic": "Privilege Escalation",
+                    "time_offset_minutes": 30,
+                    "description": "Escalate privileges to admin"
+                },
+                {
+                    "sequence": 4,
+                    "alert_type": "lateral_movement",
+                    "mitre_technique": "T1021",
+                    "tactic": "Lateral Movement",
+                    "time_offset_minutes": 45,
+                    "description": "Move to other systems in network"
+                },
+                {
+                    "sequence": 5,
+                    "alert_type": "malware_detection",
+                    "mitre_technique": "T1486",
+                    "tactic": "Impact",
+                    "time_offset_minutes": 60,
+                    "description": "Deploy ransomware payload"
+                }
+            ],
+            "synergy_score": -15
+        },
+        {
+            "name": "Data Breach APT",
+            "description": "Advanced Persistent Threat data exfiltration",
+            "stages": [
+                {
+                    "sequence": 1,
+                    "alert_type": "port_scan",
+                    "mitre_technique": "T1595",
+                    "tactic": "Reconnaissance",
+                    "time_offset_minutes": 0,
+                    "description": "Network reconnaissance"
+                },
+                {
+                    "sequence": 2,
+                    "alert_type": "anomalous_behavior",
+                    "mitre_technique": "T1078",
+                    "tactic": "Initial Access",
+                    "time_offset_minutes": 30,
+                    "description": "Compromised credentials used"
+                },
+                {
+                    "sequence": 3,
+                    "alert_type": "privilege_escalation",
+                    "mitre_technique": "T1134",
+                    "tactic": "Privilege Escalation",
+                    "time_offset_minutes": 60,
+                    "description": "Token manipulation for higher privileges"
+                },
+                {
+                    "sequence": 4,
+                    "alert_type": "lateral_movement",
+                    "mitre_technique": "T1021",
+                    "tactic": "Lateral Movement",
+                    "time_offset_minutes": 90,
+                    "description": "SMB lateral movement to database server"
+                },
+                {
+                    "sequence": 5,
+                    "alert_type": "data_exfiltration",
+                    "mitre_technique": "T1041",
+                    "tactic": "Exfiltration",
+                    "time_offset_minutes": 120,
+                    "description": "Exfiltrate sensitive data"
+                }
+            ],
+            "synergy_score": -12
+        },
+        {
+            "name": "Insider Threat",
+            "description": "Malicious insider data theft",
+            "stages": [
+                {
+                    "sequence": 1,
+                    "alert_type": "anomalous_behavior",
+                    "mitre_technique": "T1078",
+                    "tactic": "Initial Access",
+                    "time_offset_minutes": 0,
+                    "description": "After-hours access by employee"
+                },
+                {
+                    "sequence": 2,
+                    "alert_type": "anomalous_behavior",
+                    "mitre_technique": "T1087",
+                    "tactic": "Discovery",
+                    "time_offset_minutes": 20,
+                    "description": "Unusual data access pattern"
+                },
+                {
+                    "sequence": 3,
+                    "alert_type": "data_exfiltration",
+                    "mitre_technique": "T1567",
+                    "tactic": "Exfiltration",
+                    "time_offset_minutes": 40,
+                    "description": "Upload to personal cloud storage"
+                }
+            ],
+            "synergy_score": -10
+        },
+        {
+            "name": "Cryptojacking",
+            "description": "Cryptocurrency mining malware deployment",
+            "stages": [
+                {
+                    "sequence": 1,
+                    "alert_type": "brute_force",
+                    "mitre_technique": "T1110",
+                    "tactic": "Initial Access",
+                    "time_offset_minutes": 0,
+                    "description": "SSH brute force attack"
+                },
+                {
+                    "sequence": 2,
+                    "alert_type": "malware_detection",
+                    "mitre_technique": "T1204",
+                    "tactic": "Execution",
+                    "time_offset_minutes": 15,
+                    "description": "Cryptominer installation"
+                },
+                {
+                    "sequence": 3,
+                    "alert_type": "lateral_movement",
+                    "mitre_technique": "T1021",
+                    "tactic": "Lateral Movement",
+                    "time_offset_minutes": 30,
+                    "description": "Spread to other systems"
+                }
+            ],
+            "synergy_score": -8
+        },
+        {
+            "name": "Web Application Attack",
+            "description": "Web server compromise and backdoor installation",
+            "stages": [
+                {
+                    "sequence": 1,
+                    "alert_type": "port_scan",
+                    "mitre_technique": "T1595",
+                    "tactic": "Reconnaissance",
+                    "time_offset_minutes": 0,
+                    "description": "Web application scanning"
+                },
+                {
+                    "sequence": 2,
+                    "alert_type": "brute_force",
+                    "mitre_technique": "T1110",
+                    "tactic": "Initial Access",
+                    "time_offset_minutes": 10,
+                    "description": "Admin panel brute force"
+                },
+                {
+                    "sequence": 3,
+                    "alert_type": "malware_detection",
+                    "mitre_technique": "T1059",
+                    "tactic": "Execution",
+                    "time_offset_minutes": 25,
+                    "description": "Web shell uploaded"
+                },
+                {
+                    "sequence": 4,
+                    "alert_type": "privilege_escalation",
+                    "mitre_technique": "T1068",
+                    "tactic": "Privilege Escalation",
+                    "time_offset_minutes": 40,
+                    "description": "Kernel exploit for root access"
+                }
+            ],
+            "synergy_score": -11
+        }
+    ],
+    "redundancy_patterns": [
+        {
+            "name": "Multi-Tool Detection",
+            "description": "Same malware detected by EDR, SIEM, and NDR",
+            "alert_types": [
+                "malware_detection",
+                "malware_detection",
+                "anomalous_behavior"
+            ],
+            "sources": [
+                "EDR",
+                "SIEM",
+                "NDR"
+            ],
+            "time_window_seconds": 300,
+            "redundancy_score": 15
+        },
+        {
+            "name": "Duplicate Login Alerts",
+            "description": "Failed logins reported by multiple sources",
+            "alert_types": [
+                "failed_logins",
+                "brute_force"
+            ],
+            "sources": [
+                "SIEM",
+                "SIEM"
+            ],
+            "time_window_seconds": 180,
+            "redundancy_score": 12
+        },
+        {
+            "name": "Network Scan Overlap",
+            "description": "Port scan detected by both IDS and firewall",
+            "alert_types": [
+                "port_scan",
+                "port_scan"
+            ],
+            "sources": [
+                "NDR",
+                "SIEM"
+            ],
+            "time_window_seconds": 240,
+            "redundancy_score": 10
+        }
+    ]
+}

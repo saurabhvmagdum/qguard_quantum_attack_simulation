@@ -1,0 +1,19 @@
+# Q-GUARD Alert Data Generator Requirements
+
+# Core Dependencies
+numpy>=1.26.0
+pyyaml>=6.0.1
+
+# Data Processing
+pandas>=2.1.0
+
+# Scientific Computing (for future QAOA implementation)
+scipy>=1.11.0
+
+# Development Dependencies
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Optional: For visualization
+matplotlib>=3.8.0
+seaborn>=0.13.0

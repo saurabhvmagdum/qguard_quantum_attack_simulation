@@ -1,0 +1,308 @@
+{
+  "alert_types": {
+    "malware_detection": {
+      "source": "EDR",
+      "severity_range": [7, 10],
+      "investigation_time_range": [2, 6],
+      "confidence_range": [0.8, 0.95],
+      "mitre_techniques": ["T1204", "T1059", "T1486"],
+      "templates": [
+        {
+          "name": "Ransomware Detected",
+          "description": "WannaCry ransomware variant detected on {hostname}",
+          "severity": 10,
+          "investigation_time": 6,
+          "confidence": 0.92
+        },
+        {
+          "name": "Emotet Malware",
+          "description": "Emotet banking trojan detected on {hostname}",
+          "severity": 9,
+          "investigation_time": 5,
+          "confidence": 0.88
+        },
+        {
+          "name": "Cryptominer Detected",
+          "description": "Cryptocurrency mining software detected on {hostname}",
+          "severity": 7,
+          "investigation_time": 3,
+          "confidence": 0.85
+        },
+        {
+          "name": "Suspicious PowerShell",
+          "description": "Obfuscated PowerShell execution detected on {hostname}",
+          "severity": 8,
+          "investigation_time": 4,
+          "confidence": 0.78
+        }
+      ]
+    },
+    "brute_force": {
+      "source": "SIEM",
+      "severity_range": [5, 8],
+      "investigation_time_range": [0.5, 2],
+      "confidence_range": [0.7, 0.9],
+      "mitre_techniques": ["T1110", "T1078"],
+      "templates": [
+        {
+          "name": "SSH Brute Force",
+          "description": "Multiple failed SSH login attempts from {source_ip} to {hostname}",
+          "severity": 7,
+          "investigation_time": 1,
+          "confidence": 0.85
+        },
+        {
+          "name": "RDP Brute Force",
+          "description": "Brute force attack detected on RDP port of {hostname}",
+          "severity": 8,
+          "investigation_time": 1.5,
+          "confidence": 0.88
+        },
+        {
+          "name": "Database Login Attempts",
+          "description": "Multiple failed database authentication attempts on {hostname}",
+          "severity": 7,
+          "investigation_time": 1,
+          "confidence": 0.82
+        },
+        {
+          "name": "Web Admin Brute Force",
+          "description": "Brute force attack on admin panel of {hostname}",
+          "severity": 6,
+          "investigation_time": 0.5,
+          "confidence": 0.75
+        }
+      ]
+    },
+    "port_scan": {
+      "source": "NDR",
+      "severity_range": [3, 6],
+      "investigation_time_range": [0.5, 1],
+      "confidence_range": [0.85, 0.95],
+      "mitre_techniques": ["T1595", "T1046"],
+      "templates": [
+        {
+          "name": "Full Port Scan",
+          "description": "Full TCP port scan detected from {source_ip} targeting {hostname}",
+          "severity": 5,
+          "investigation_time": 0.5,
+          "confidence": 0.92
+        },
+        {
+          "name": "Stealth Scan",
+          "description": "SYN stealth scan detected from {source_ip}",
+          "severity": 6,
+          "investigation_time": 1,
+          "confidence": 0.88
+        },
+        {
+          "name": "Service Enumeration",
+          "description": "Service version enumeration detected on {hostname}",
+          "severity": 4,
+          "investigation_time": 0.5,
+          "confidence": 0.90
+        }
+      ]
+    },
+    "privilege_escalation": {
+      "source": "EDR",
+      "severity_range": [8, 10],
+      "investigation_time_range": [2, 5],
+      "confidence_range": [0.75, 0.92],
+      "mitre_techniques": ["T1068", "T1548", "T1134"],
+      "templates": [
+        {
+          "name": "Sudo Exploitation",
+          "description": "Privilege escalation via sudo vulnerability on {hostname}",
+          "severity": 9,
+          "investigation_time": 4,
+          "confidence": 0.85
+        },
+        {
+          "name": "Token Manipulation",
+          "description": "Access token manipulation detected on {hostname}",
+          "severity": 9,
+          "investigation_time": 3,
+          "confidence": 0.80
+        },
+        {
+          "name": "Kernel Exploit",
+          "description": "Kernel privilege escalation attempt on {hostname}",
+          "severity": 10,
+          "investigation_time": 5,
+          "confidence": 0.78
+        },
+        {
+          "name": "UAC Bypass",
+          "description": "User Account Control bypass detected on {hostname}",
+          "severity": 8,
+          "investigation_time": 2,
+          "confidence": 0.82
+        }
+      ]
+    },
+    "data_exfiltration": {
+      "source": "DLP",
+      "severity_range": [7, 10],
+      "investigation_time_range": [3, 8],
+      "confidence_range": [0.7, 0.9],
+      "mitre_techniques": ["T1041", "T1048", "T1567"],
+      "templates": [
+        {
+          "name": "Large File Transfer",
+          "description": "Suspicious large file transfer from {hostname} to external IP {destination_ip}",
+          "severity": 8,
+          "investigation_time": 5,
+          "confidence": 0.75
+        },
+        {
+          "name": "S3 Bucket Exfiltration",
+          "description": "Unusual AWS S3 bucket access from {hostname}",
+          "severity": 9,
+          "investigation_time": 6,
+          "confidence": 0.82
+        },
+        {
+          "name": "DNS Tunneling",
+          "description": "DNS tunneling detected from {hostname}",
+          "severity": 9,
+          "investigation_time": 7,
+          "confidence": 0.88
+        },
+        {
+          "name": "Email Data Leak",
+          "description": "Sensitive data sent via email from {hostname}",
+          "severity": 7,
+          "investigation_time": 3,
+          "confidence": 0.70
+        }
+      ]
+    },
+    "anomalous_behavior": {
+      "source": "UEBA",
+      "severity_range": [4, 8],
+      "investigation_time_range": [1, 3],
+      "confidence_range": [0.6, 0.85],
+      "mitre_techniques": ["T1078", "T1087", "T1482"],
+      "templates": [
+        {
+          "name": "After-Hours Access",
+          "description": "Unusual after-hours login from {username} on {hostname}",
+          "severity": 5,
+          "investigation_time": 1,
+          "confidence": 0.65
+        },
+        {
+          "name": "Geo-Impossible Travel",
+          "description": "User {username} logged in from two distant locations within impossible timeframe",
+          "severity": 8,
+          "investigation_time": 2,
+          "confidence": 0.85
+        },
+        {
+          "name": "Unusual Data Access",
+          "description": "User {username} accessed files outside normal pattern",
+          "severity": 6,
+          "investigation_time": 2,
+          "confidence": 0.70
+        },
+        {
+          "name": "Abnormal Process Execution",
+          "description": "User {username} executed unusual process on {hostname}",
+          "severity": 7,
+          "investigation_time": 2.5,
+          "confidence": 0.75
+        }
+      ]
+    },
+    "failed_logins": {
+      "source": "SIEM",
+      "severity_range": [3, 6],
+      "investigation_time_range": [0.5, 1.5],
+      "confidence_range": [0.8, 0.95],
+      "mitre_techniques": ["T1110", "T1078"],
+      "templates": [
+        {
+          "name": "Multiple Failed Logins",
+          "description": "Multiple failed login attempts for {username} on {hostname}",
+          "severity": 5,
+          "investigation_time": 0.5,
+          "confidence": 0.90
+        },
+        {
+          "name": "Failed Admin Access",
+          "description": "Failed administrator login attempts on {hostname}",
+          "severity": 6,
+          "investigation_time": 1,
+          "confidence": 0.88
+        },
+        {
+          "name": "Locked Account",
+          "description": "Account {username} locked due to failed login attempts",
+          "severity": 4,
+          "investigation_time": 0.5,
+          "confidence": 0.92
+        }
+      ]
+    },
+    "lateral_movement": {
+      "source": "NDR",
+      "severity_range": [7, 10],
+      "investigation_time_range": [2, 6],
+      "confidence_range": [0.75, 0.92],
+      "mitre_techniques": ["T1021", "T1570", "T1563"],
+      "templates": [
+        {
+          "name": "SMB Lateral Movement",
+          "description": "SMB lateral movement detected from {source_hostname} to {hostname}",
+          "severity": 8,
+          "investigation_time": 3,
+          "confidence": 0.85
+        },
+        {
+          "name": "WMI Execution",
+          "description": "Remote WMI execution detected on {hostname}",
+          "severity": 8,
+          "investigation_time": 4,
+          "confidence": 0.82
+        },
+        {
+          "name": "PSExec Usage",
+          "description": "PSExec remote execution from {source_hostname} to {hostname}",
+          "severity": 9,
+          "investigation_time": 5,
+          "confidence": 0.88
+        },
+        {
+          "name": "RDP Lateral Movement",
+          "description": "Suspicious RDP connection from {source_hostname} to {hostname}",
+          "severity": 7,
+          "investigation_time": 2,
+          "confidence": 0.80
+        }
+      ]
+    }
+  },
+  "asset_criticality": {
+    "critical": {
+      "multiplier": 3.0,
+      "description": "Payment systems, production databases, critical infrastructure",
+      "examples": ["DB-PROD-01", "PAYMENT-SRV-01", "DC-PRIMARY"]
+    },
+    "high": {
+      "multiplier": 2.0,
+      "description": "Web servers, domain controllers, application servers",
+      "examples": ["WEB-SERVER-01", "APP-SERVER-02", "AD-SERVER"]
+    },
+    "medium": {
+      "multiplier": 1.5,
+      "description": "Workstations, development servers",
+      "examples": ["DEV-SERVER-01", "WORKSTATION-105"]
+    },
+    "low": {
+      "multiplier": 1.0,
+      "description": "Test environments, isolated systems",
+      "examples": ["TEST-ENV-01", "SANDBOX-01"]
+    }
+  }
+}
